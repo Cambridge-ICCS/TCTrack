@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: Avis
+    given-names: Sam
+    orcid: "https://orcid.org/0000-0001-9637-9489"
+  - family-names: Atkinson
+    given-names: Jack
+    orcid: "https://orcid.org/0000-0001-5001-4812"
+  - family-names: Goel
+    given-names: Surbhi
+    orcid: "https://orcid.org/0009-0005-0237-756X"
+  - family-names: Sadler
+    given-names: Simon
+title: "TCTrack"
+version: 1.0.0
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24569016
+date-released: 2026-11-24
