@@ -20,6 +20,7 @@ It can be used for tracking cyclones – or, more broadly, for tracking differen
 features – in simulations and observations, and to compare the output of different
 algorithms for a variety of data sources.
 
+To cite use of this software see [`CITATION.cff`](CITATION.cff) or click 'Cite this repository' on the right.
 
 ## Installation
 
