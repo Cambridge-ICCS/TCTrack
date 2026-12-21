@@ -33,9 +33,9 @@ rsecon26: accepted
 # Summary
 
 TCTrack is a Python package providing a unified, user-friendly interface to multiple
-established tropical cyclone tracking algorithms, including TRACK [@Hodges2017],
-TempestExtremes [@Ullrich2021], and TSTORMS [@Vitart1997].
-Whilst these algorithms are widely used in the climate science community, each has its
+tropical cyclone tracking algorithms. These include the established TRACK [@Hodges2017],
+TempestExtremes [@Ullrich2021], and TSTORMS [@Vitart1997] algorithms, as well as a newer machine-learning-based tracker.
+Whilst the established algorithms are widely used in the climate science community, each has its
 own unique interface, input requirements, and output format, making intercomparison
 studies and routine application challenging. \mbox{TCTrack} addresses these usability issues by
 wrapping each algorithm with a consistent Python API based on abstract base classes.
@@ -55,14 +55,14 @@ Findable, Accessible, Interoperable, and Reusable.
 Tropical cyclone tracking is an essential component of climate model evaluation and
 climate change impact assessment.
 However, researchers face significant barriers when attempting to use existing tracking codes.
-Each established algorithm—TRACK, TempestExtremes, and TSTORMS—requires separate installation,
+Each established algorithm in TCTrack – TRACK, TempestExtremes, and TSTORMS – requires separate installation,
 has distinct input data requirements and parameter specifications, and produces output
 in custom formats with limited or no metadata.
 Users who wish to compare results across multiple tracking algorithms must invest
 substantial effort learning each tool independently, converting between different data
 formats, and manually adding provenance metadata to outputs.
 
-TCTrack streamlines this workflow by providing a uniform interface across all three algorithms.
+TCTrack streamlines this workflow by providing a uniform interface across all algorithms.
 Users need only:
 
 1) configure tracking parameters using algorithm-specific parameter dataclasses,
@@ -78,8 +78,8 @@ This standardised framework that TCTrack provides will support researchers, fore
 and the natural hazard industry (e.g. insurers) for using different algorithms to project
 the impact of tropical cyclones.
 It is particularly valuable for two key use cases.
-First, climate model evaluation studies—such as the assessment of tropical cyclones in
-Neural GCM [@Kochkov2024]—require consistent application of tracking algorithms to model
+First, climate model evaluation studies – such as the assessment of tropical cyclones in
+Neural GCM [@Kochkov2024] – require consistent application of tracking algorithms to model
 outputs.
 Second, intercomparison studies are essential given documented variations in cyclone
 statistics between different CMIP models [@Bourdin2024], tracking methods [@Roberts2020],
@@ -90,7 +90,7 @@ distinct characteristics of each underlying algorithm.
 
 # State of the Field
 
-Three tracking algorithms provided by TCTrack (TRACK, TempestExtremes, and
+Some of the tracking algorithms provided by TCTrack (TRACK, TempestExtremes, and
 TSTORMS) are established, peer-reviewed methods used in the climate science
 community.
 TRACK uses a feature-tracking approach based on vorticity maxima and has been applied
@@ -133,8 +133,9 @@ tracking algorithms and clear interfaces for adding new algorithms.
 Meanwhile, the algorithm-specific details are abstracted away from the end user by the
 concrete implementations of these classes.
 
-It is possible for tracking algorithms to be implemented directly in TCTrack, but when
-building on existing tracking codes we utilise `subprocess` calls to reduce the software
+It is possible for tracking algorithms to be implemented directly in TCTrack.
+For example, a new algorithm using a machine-learning classifier has been added in this way.
+However, for existing tracking codes we utilise `subprocess` calls to reduce the software
 maintenance required and give users access to the proven underlying programs.
 
 A particularly important aspect of TCTrack is the standardised, CF-compliant output
@@ -147,6 +148,12 @@ Metadata is added to the output by capturing the metadata from input files and
 augmenting it to reflect any processing of variables, such as spatial aggregation.
 It also provides the tracking algorithm used, TCTrack version, and complete parameter
 specifications for reproducibility.
+
+The package also includes additional features for working with the tracking algorithms and output files,
+such as:
+- A batching utility to process long time periods in manageable chunks.
+- Functions to read in the metadata for easy reuse.
+- Conversion of the outputs into a database format.
 
 The codebase includes comprehensive unit tests using pytest and continuous integration
 via GitHub Actions to ensure validity and compatibility across multiple Python versions.
@@ -166,25 +173,27 @@ It has been used in climate science research as part of CMIP6 model comparison s
 by researchers at the University of Cambridge, with some initial results presented to
 the scientific community in @Atkinson2026. This work also aims to reproduce and
 update the findings of @Knutson2020 to project the response of tropical cyclone activity
-to future climate change using more recent and higher resoultion CMIP6 data (paper in
+to future climate change using more recent and higher resolution CMIP6 data (paper in
 preparation).
 TCTrack is also being used in industry by INIGO Insurance to generate tracks in a
 robust, standardised format for downstream use in data analysis and presentation.
 
 TCTrack has received collaboration from researchers and external users, who have
 opened feature requests and made direct code contributions.
-Notably, one researcher has integrated their new detection algorithm, based on a
-machine-learning classifier, in order to make use of TCTrack's software architecture and
-metadata pipeline.
+One such contribution was the integration of the machine-learning tracker mentioned above,
+in order to make use of TCTrack's software architecture and metadata pipeline.
 
 
 # Acknowledgments
 
-This project is supported by a philantropic donation from INIGO Insurance as part of
+This project is supported by a philanthropic donation from INIGO Insurance as part of
 the InSPIRe project.
 We also thank the Institute of Computing for Climate Science for their support.
-We thank Alison Ming and Charles Powell for their testing and feedback during
-development.
+
+We thank Alison Ming and Charles Powell for their guidance, testing, and feedback during
+development; Robert Rouse for helping contribute the machine-learning tracker; and
+Sharan Kumar, Sehajprit Singh, Mohiuddin Ahmed, and Garcia Messy for their
+contributions during the ICCS hackathon.
 
 # AI Usage Disclosure
 
